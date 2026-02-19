@@ -1,0 +1,1310 @@
+body {
+    margin: 0;
+    background: linear-gradient(to bottom, #87CEEB 0%, #E0F7FA 100%);
+    overflow: hidden;
+    height: 100vh;
+    /* cursor: pointer; */
+    font-family: Arial, sans-serif;
+    /* Prevent zoom on iOS double-tap */
+    touch-action: manipulation;
+    /* Improve text rendering on mobile */
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Authentication Styles */
+.auth-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.auth-box {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    min-width: 300px;
+}
+
+.auth-box h2 {
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 24px;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.auth-box input {
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    /* Prevent zoom on iOS */
+    font-size: max(16px, 1rem);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-box input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.auth-box button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    /* Better touch target */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    min-height: 44px;
+}
+
+.auth-box button:hover {
+    transform: translateY(-2px);
+}
+
+.auth-box p {
+    color: #666;
+    margin: 0;
+}
+
+.auth-box a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-box a:hover {
+    text-decoration: underline;
+}
+
+/* header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  margin: 5px;
+}
+
+.icon-container {
+  position: relative;
+  width: 45px;
+  height: 45px;
+  margin: 0 2px;
+}
+
+.icon-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  z-index: 2;
+  position: relative;
+}
+
+.HeadSheep{
+    height: 80px;
+    width: 500px;
+}
+
+/* Game Info */
+.game-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#money-display {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #2e7d32;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.logout-btn {
+    background: rgba(244, 67, 54, 0.8);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(244, 67, 54, 1);
+}
+
+/* Glass background for specific images */
+.icon-container img[alt="Hay"],
+.icon-container img[alt="Health"] {
+  background: #AD9664;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(173, 150, 100, 0.3);
+}
+
+.glass-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #AD9664;
+  backdrop-filter: blur(4px);
+  z-index: 1;
+  transition: height 0.3s ease;
+  border-radius: 8px;
+}
+
+.scene-container {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    overflow: hidden;
+}
+
+/* Hay Stack Styles */
+.hay-stack {
+    margin: 0px 200px -40px 150px;
+    position: absolute;
+    bottom: 10vh;
+    left: calc(5vw + 17vw + 5px); /* 5px to the right of sheep */
+    width: 80px;
+    height: 80px;
+    z-index: 15;
+    cursor: grab;
+    transition: transform 0.3s ease;
+    user-select: none;
+    /* Better touch interaction */
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+}
+
+.hay-stack:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+.hay-stack.dragging {
+    opacity: 0.7;
+    transform: scale(1.2);
+    z-index: 20;
+}
+
+.hay-stack.on-cooldown {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hay-stack.on-cooldown:active {
+    transform: none;
+}
+
+.hay-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hay-cooldown {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+}
+
+.hay-stack.on-cooldown .hay-cooldown {
+    display: flex;
+}
+
+/* Sheep drop zone */
+.sheep {
+    position: absolute;
+    bottom: 10vh;
+    left: 5vw;
+    z-index: 10;
+    transform: scaleX(1);
+    transition: all 0.3s ease;
+}
+
+.sheep.drop-target {
+    transform: scaleX(1) scale(1.1);
+    filter: brightness(1.2);
+}
+
+.sheep img {
+    width: 17vw;
+    height: auto;
+    margin-bottom: -45px;
+    margin: 0px 0px -50px 500px;
+}
+
+/* Game Panel */
+.game-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.panel-section h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.sheep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.sheep-item {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.sheep-info h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.sheep-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat span {
+    font-size: 12px;
+    color: #666;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+    transition: width 0.3s ease;
+}
+
+.sheep-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    background: rgba(76, 175, 80, 0.8);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s ease;
+    /* Better touch targets */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    min-height: 28px;
+}
+
+.action-btn:hover {
+    background: rgba(76, 175, 80, 1);
+}
+
+/* Inventory and Shop Lists */
+.inventory-list,
+.shop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Better scrolling on mobile */
+    scroll-behavior: smooth;
+}
+
+.inventory-item,
+.shop-item {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-info h3 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.item-info p {
+    margin: 0 0 3px 0;
+    color: #666;
+    font-size: 12px;
+}
+
+.buy-btn,
+.use-btn {
+    background: rgba(33, 150, 243, 0.8);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s ease;
+    /* Better touch targets */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    min-height: 32px;
+}
+
+.buy-btn:hover,
+.use-btn:hover {
+    background: rgba(33, 150, 243, 1);
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    z-index: 3000;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #4caf50, #8bc34a);
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #f44336, #e91e63);
+}
+
+.notification.info {
+    background: linear-gradient(135deg, #2196f3, #03a9f4);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Grass */
+.grass {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 5vh;
+    background: linear-gradient(to top, #2E7D32, #81C784);
+    z-index: 5;
+}
+
+/* Sun */
+.sun {
+    position: absolute;
+    top: 5vh;
+    left: 10vw;
+    width: 10vw;
+    height: 10vw;
+    /* max-width: 100px; */
+    /* max-height: 100px; */
+    /* background-color: rgb(226, 226, 19); */
+    /* border-radius: 50%; */
+    /* box-shadow: 2px 2px 2px rgb(172, 172, 141); */
+    z-index: 1;
+    margin: -30px 0px 0px -40px;
+}
+
+.AnimationSun{
+    width: 200px;
+    height: 200px;
+}
+
+/* Clouds */
+.cloud1,
+.cloud2,
+.cloud3 {
+    position: absolute;
+    z-index: 2;
+    height: auto;
+    animation: cloudFloat 6s ease-in-out infinite;
+}
+
+.cloud1 {
+    top: 10vh;
+    left: 10vw;
+    width: 20vw;
+    max-width: 200px;
+    animation-delay: 0s;
+}
+
+.cloud2 {
+    top: 15vh;
+    left: 35vw;
+    width: 30vw;
+    max-width: 300px;
+    animation-delay: 4s;
+}
+
+.cloud3 {
+    top: 5vh;
+    left: 65vw;
+    width: 25vw;
+    max-width: 250px;
+    animation-delay: 2s;
+}
+
+/* Butterfly */
+.butterfly {
+    position: absolute;
+    width: 30px;
+    height: 20px;
+    background: rgba(255, 235, 59, 0.7);
+    border-radius: 50% 50% 0 0;
+    animation: float 8s linear infinite;
+    opacity: 0.8;
+}
+
+.butterfly::before,
+.butterfly::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: inherit;
+}
+
+.butterfly::before {
+    transform: rotate(30deg);
+}
+
+.butterfly::after {
+    transform: rotate(-30deg);
+}
+
+/* Home */
+
+.anbarbtn{
+    width: 300px;
+    height: 300px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: absolute;
+    right: 50px;
+    bottom: 5vh; /* Position above the grass */
+    /* Better touch targets */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.anbarbtn img {
+    width: 300px;
+    height: 300px;
+
+}
+
+.shopbtn{
+    width: 300px;
+    height: 300px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: absolute;
+    left: 50px;
+    bottom: 5vh; /* Position above the grass */
+    /* Better touch targets */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.shopbtn img {
+    width: 300px;
+    height: 300px;
+
+}
+
+/* Glass Overlay Styles */
+.glass-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    /* Better mobile interaction */
+    touch-action: manipulation;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .glass-overlay.active {
+    display: flex;
+  }
+  
+  .glass-content {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    min-height: 300px;
+    max-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .c-element {
+    text-align: center;
+    width: 100%;
+  }
+  
+  .c-element h3 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 20px;
+  }
+  
+  .c-element a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  .c-element a div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .c-element a img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  
+  .close-overlay {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    /* Better touch targets */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    z-index: 10;
+  }
+  
+  .close-overlay:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.1);
+  }
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(100vw, -100vh) rotate(360deg);
+    }
+}
+
+@keyframes cloudFloat {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Media Queries for Responsive Design */
+
+/* Tablet and small desktop */
+@media (max-width: 1024px) {
+    .header {
+        padding: 8px 15px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .icon-container {
+        width: 40px;
+        height: 40px;
+    }
+
+    .HeadSheep {
+        height: 60px;
+        width: 300px;
+    }
+
+    .game-panel {
+        max-width: 280px;
+        padding: 15px;
+    }
+
+    .anbarbtn,
+    .shopbtn {
+        width: 200px;
+        height: 200px;
+    }
+
+    .anbarbtn img,
+    .shopbtn img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .anbarbtn {
+        right: 40px;
+    }
+
+    .shopbtn {
+        left: 40px;
+    }
+
+    .AnimationSun {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* Tablet Portrait */
+@media (max-width: 768px) {
+    .header {
+        padding: 6px 10px;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+
+    .icon-container {
+        width: 35px;
+        height: 35px;
+        margin: 0 1px;
+    }
+
+    .HeadSheep {
+        height: 50px;
+        width: 200px;
+    }
+
+    .game-info {
+        gap: 8px;
+    }
+
+    #money-display {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    .logout-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    .sun {
+        width: 12vw;
+        height: 12vw;
+        top: 3vh;
+        left: 8vw;
+    }
+
+    .AnimationSun {
+        width: 120px;
+        height: 120px;
+    }
+
+    .sheep {
+        left: 3vw;
+        bottom: 8vh;
+    }
+
+    .sheep img {
+        width: 25vw;
+        margin: 0px 0px -30px 200px;
+    }
+
+    .cloud1,
+    .cloud2,
+    .cloud3 {
+        width: 35vw;
+        max-width: 180px;
+    }
+
+    .cloud1 {
+        top: 8vh;
+        left: 15vw;
+    }
+
+    .cloud2 {
+        top: 12vh;
+        left: 40vw;
+        width: 25vw;
+        max-width: 150px;
+    }
+
+    .cloud3 {
+        top: 6vh;
+        left: 70vw;
+        width: 20vw;
+        max-width: 120px;
+    }
+
+    .hay-stack {
+        width: 50px;
+        height: 50px;
+        left: calc(3vw + 25vw + 5px);
+        margin: 0px 100px -30px 50px;
+    }
+
+    .anbarbtn,
+    .shopbtn {
+        width: 150px;
+        height: 150px;
+    }
+
+    .anbarbtn img,
+    .shopbtn img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .anbarbtn {
+        right: 30px;
+    }
+
+    .shopbtn {
+        left: 30px;
+    }
+
+    .game-panel {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 85%;
+        max-height: 75%;
+        padding: 15px;
+    }
+
+    .auth-box {
+        min-width: 280px;
+        padding: 25px;
+        margin: 0 20px;
+    }
+
+    .glass-content {
+        width: 85%;
+        max-width: 350px;
+        padding: 20px;
+    }
+}
+
+/* Mobile Landscape and Large Phones */
+@media (max-width: 640px) {
+    .header {
+        padding: 5px 8px;
+        gap: 4px;
+    }
+
+    .icon-container {
+        width: 30px;
+        height: 30px;
+    }
+
+    .HeadSheep {
+        height: 40px;
+        width: 150px;
+    }
+
+    .sun {
+        width: 15vw;
+        height: 15vw;
+        top: 2vh;
+        left: 5vw;
+    }
+
+    .AnimationSun {
+        width: 100px;
+        height: 100px;
+    }
+
+    .sheep img {
+        width: 30vw;
+        margin: 0px 0px -25px 100px;
+    }
+
+    .cloud1,
+    .cloud2,
+    .cloud3 {
+        width: 40vw;
+        max-width: 120px;
+    }
+
+    .hay-stack {
+        width: 40px;
+        height: 40px;
+        left: calc(3vw + 30vw + 5px);
+        margin: 0px 50px -20px 20px;
+    }
+
+    .anbarbtn,
+    .shopbtn {
+        width: 100px;
+        height: 100px;
+    }
+
+    .anbarbtn img,
+    .shopbtn img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .anbarbtn {
+        right: 20px;
+    }
+
+    .shopbtn {
+        left: 20px;
+    }
+
+    .game-panel {
+        max-width: 90%;
+        max-height: 70%;
+        padding: 12px;
+    }
+
+    .panel-section h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .sheep-item {
+        padding: 10px;
+    }
+
+    .action-btn {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .header {
+        padding: 4px 6px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 50px;
+    }
+
+    .icon-container {
+        width: 25px;
+        height: 25px;
+        margin: 1px;
+    }
+
+    .HeadSheep {
+        height: 30px;
+        width: 100px;
+    }
+
+    .game-info {
+        gap: 5px;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 5px;
+    }
+
+    #money-display {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .logout-btn {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .scene-container {
+        height: calc(100vh - 60px);
+    }
+
+    .sun {
+        width: 20vw;
+        height: 20vw;
+        max-width: 80px;
+        max-height: 80px;
+        top: 1vh;
+        left: 3vw;
+    }
+
+    .AnimationSun {
+        width: 80px;
+        height: 80px;
+    }
+
+    .sheep {
+        left: 2vw;
+        bottom: 6vh;
+    }
+
+    .sheep img {
+        width: 35vw;
+        margin: 0px 0px -20px 50px;
+    }
+
+    .cloud1,
+    .cloud2,
+    .cloud3 {
+        width: 45vw;
+        max-width: 100px;
+    }
+
+    .cloud1 {
+        top: 5vh;
+        left: 10vw;
+    }
+
+    .cloud2 {
+        top: 8vh;
+        left: 35vw;
+        width: 30vw;
+        max-width: 80px;
+    }
+
+    .cloud3 {
+        top: 3vh;
+        left: 65vw;
+        width: 25vw;
+        max-width: 70px;
+    }
+
+    .hay-stack {
+        width: 35px;
+        height: 35px;
+        left: calc(2vw + 35vw + 5px);
+        margin: 0px 30px -15px 10px;
+    }
+
+    .anbarbtn,
+    .shopbtn {
+        width: 80px;
+        height: 80px;
+    }
+
+    .anbarbtn img,
+    .shopbtn img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .anbarbtn {
+        right: 15px;
+    }
+
+    .shopbtn {
+        left: 15px;
+    }
+
+    .game-panel {
+        max-width: 95%;
+        max-height: 80%;
+        padding: 10px;
+        top: 45%;
+    }
+
+    .panel-section h3 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .sheep-item {
+        padding: 8px;
+    }
+
+    .sheep-info h3 {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .stat span {
+        font-size: 11px;
+    }
+
+    .action-btn {
+        padding: 3px 6px;
+        font-size: 10px;
+        border-radius: 10px;
+    }
+
+    .auth-box {
+        min-width: 260px;
+        padding: 20px;
+        margin: 0 15px;
+    }
+
+    .auth-box h2 {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .auth-box input {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .auth-box button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .glass-content {
+        width: 90%;
+        max-width: 300px;
+        padding: 15px;
+        min-height: 250px;
+    }
+
+    .c-element h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .inventory-item,
+    .shop-item {
+        padding: 10px;
+    }
+
+    .item-info h3 {
+        font-size: 14px;
+    }
+
+    .item-info p {
+        font-size: 11px;
+    }
+
+    .buy-btn,
+    .use-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .close-overlay {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+        top: 10px;
+        right: 15px;
+    }
+
+    .notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}
+
+/* Very Small Phones */
+@media (max-width: 360px) {
+    .header {
+        min-height: 45px;
+    }
+
+    .icon-container {
+        width: 22px;
+        height: 22px;
+    }
+
+    .HeadSheep {
+        height: 25px;
+        width: 80px;
+    }
+
+    .sheep img {
+        width: 40vw;
+        margin: 0px 0px -15px 30px;
+    }
+
+    .hay-stack {
+        width: 30px;
+        height: 30px;
+        left: calc(2vw + 40vw + 5px);
+        margin: 0px 20px -10px 5px;
+    }
+
+    .anbarbtn,
+    .shopbtn {
+        width: 60px;
+        height: 60px;
+    }
+
+    .anbarbtn img,
+    .shopbtn img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .anbarbtn {
+        right: 10px;
+    }
+
+    .shopbtn {
+        left: 10px;
+    }
+
+    .auth-box {
+        min-width: 240px;
+        padding: 15px;
+        margin: 0 10px;
+    }
+
+    .glass-content {
+        width: 95%;
+        max-width: 280px;
+        padding: 12px;
+    }
+}

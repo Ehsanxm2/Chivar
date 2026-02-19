@@ -1,0 +1,133 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Sheep Farming Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login Form -->
+    <div id="login-form" class="auth-container">
+        <div class="auth-box">
+            <h2>Welcome to Sheep Farming Game</h2>
+            <form id="login-form-element">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="showRegisterForm()">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form" class="auth-container" style="display: none;">
+        <div class="auth-box">
+            <h2>Create New Account</h2>
+            <form id="register-form-element">
+                <input type="text" id="reg-username" placeholder="Username" required>
+                <input type="password" id="reg-password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="showLoginForm()">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game-container" style="display: none;">
+        <!-- Header with Game Info -->
+        <header class="header">
+            <div class="icon-container">
+                <img src="./image/profile2.png" alt="Profile">
+                <span id="username-display"></span>
+            </div>
+            <div class="icon-container health-container">
+                <div class="glass-progress" id="health-progress"></div>
+                <img src="./image/doctor.png" alt="Health">
+            </div>
+            <div class="icon-container hay-container">
+                <div class="glass-progress" id="hay-progress"></div>
+                <img src="./image/food2.png" alt="Hay">
+            </div>
+            <div class="icon-container">
+                <img class="HeadSheep" src="./image/head sheep2.png" alt="Sheep">
+            </div>
+            <div class="game-info">
+                <div id="money-display">$1000</div>
+                <button id="logout-btn" class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <!-- Game Scene -->
+        <div class="scene-container">
+            <div class="grass" id="grass"></div>
+            <div class="sun" id="sun">
+                <img class="AnimationSun" src="./image/Sun-10.png" alt="sun">
+            </div>
+            <div>
+                <img class="cloud1" src="image/could.png" alt="could">
+            </div>
+            <div>
+                <img class="cloud2" src="image/could.png" alt="could">
+            </div>
+            <div>
+                <img class="cloud3" src="image/could.png" alt="could">
+            </div>
+            <div class="sheep" id="sheep">
+                <div class="sheep-body">
+                    <img src="image/sheep.png" alt="sheep">
+                </div>
+            </div>
+            
+            <!-- Hay for feeding -->
+            <div class="hay-stack" id="hay-stack" draggable="true">
+                <img src="./image/photo_2025-08-04_09-45-24.png" alt="Hay Stack" class="hay-image">
+                <div class="hay-cooldown" id="hay-cooldown"></div>
+            </div>
+            
+            <div>
+                <button class="anbarbtn"><img class="Anbar" src="./image/photo_2025-08-03_09-52-12.png" alt="Anbar"></button>
+                <button class="shopbtn"><img class="shop" src="./image/store.png" alt="shop"></button>
+            </div>
+
+            <!-- Game Management Panel -->
+            <div class="game-panel">
+                <div class="panel-section">
+                    <h3>Your Sheep</h3>
+                    <div id="sheep-container" class="sheep-list"></div>
+                    <button id="buy-sheep-btn" class="action-btn">Buy New Sheep ($500)</button>
+                </div>
+            </div>
+
+            <!-- Glass Overlay (Inventory) -->
+            <div id="glass-overlay" class="glass-overlay">
+                <div class="glass-content">
+                    <div class="c-element">
+                        <h3>Your Inventory</h3>
+                        <div id="inventory-container" class="inventory-list"></div>
+                    </div>
+                    <button class="close-overlay" onclick="closeGlassOverlay()">×</button>
+                </div>
+            </div>
+
+            <!-- Shop Overlay -->
+            <div id="shop-overlay" class="glass-overlay">
+                <div class="glass-content">
+                    <div class="c-element">
+                        <h3>Shop</h3>
+                        <div id="shop-container" class="shop-list"></div>
+                    </div>
+                    <button class="close-overlay" onclick="closeShopOverlay()">×</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+</body>
+<script src="script.js"></script>
+
+</html>
